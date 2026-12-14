@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Searchable Oklahoma Grade 7 and Grade 8 science vocabulary resources, organized by academic standard.">
+<title>Oklahoma Science Vocabulary | Grades 7–8</title>
+<style>
+:root{--navy:#17324b;--blue:#2563a6;--blue2:#eaf3fb;--ink:#203040;--muted:#627181;--line:#dce4eb;--bg:#f4f7fa;--white:#fff;--gold:#f2c968}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}
+.hero{background:linear-gradient(125deg,#17324b,#28648f);color:#fff;padding:52px 20px 42px}
+.wrap{max-width:1120px;margin:0 auto}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:800;color:#c9e2f5}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:10px 0}
+.hero p{max-width:720px;color:#e3eef7;margin:12px 0 0;font-size:1.06rem}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 56px}
+.intro{display:flex;justify-content:space-between;gap:18px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+h2{color:var(--navy);margin:0;font-size:1.35rem}
+.small{color:var(--muted);font-size:.92rem}
+.controls{display:flex;gap:10px;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:22px}
+input,select{font:inherit;border:1px solid #cbd6e0;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}
+input{flex:1;min-width:220px}
+select{min-width:155px}
+.group{margin:28px 0}
+.group-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.grade{background:var(--navy);color:#fff;border-radius:9px;padding:6px 10px;font-size:.8rem;font-weight:800}
+.count{font-size:.84rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 3px 12px #17324b08;display:flex;flex-direction:column;min-height:166px}
+.card h3{font-size:1.06rem;color:var(--navy);margin:0 0 5px}
+.code{font-size:.82rem;font-weight:800;letter-spacing:.035em;color:var(--blue)}
+.card p{margin:8px 0 14px;color:#526171;font-size:.91rem;flex:1}
+.card a{align-self:flex-start;text-decoration:none;background:var(--blue2);color:#174e7c;padding:8px 11px;border-radius:8px;font-weight:750;font-size:.9rem}
+.card a:hover{background:#d7e9f8;text-decoration:underline}
+.status{align-self:flex-start;font-size:.76rem;font-weight:750;color:#7a5a13;background:#fff5d9;border-radius:20px;padding:4px 8px;margin-top:2px}
+.empty{display:none;background:white;border:1px dashed #cbd6e0;border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+.callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin-top:30px}
+.callout strong{color:var(--navy)}
+code{background:#eef2f6;padding:2px 5px;border-radius:5px;font-size:.9em}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:.86rem}
+@media(max-width:560px){.hero{padding:38px 18px}.controls{display:grid}.controls>*{width:100%}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="kicker">Oklahoma Academic Standards · Science</div>
+  <h1>Science Vocabulary<br>Grades 7–8</h1>
+  <p>Student-friendly science vocabulary organized by Oklahoma science standard. Open a standard to study key terms, definitions, and Spanish translations.</p>
+ </div>
+</header>
+<main>
+ <div class="intro">
+  <div><h2>Find a vocabulary set</h2><div class="small">Search by standard code, topic, or keyword.</div></div>
+  <div class="small" id="resource-count">1 vocabulary set available</div>
+ </div>
+ <div class="controls">
+  <input id="search" type="search" placeholder="Search standards or topics…" aria-label="Search standards or topics">
+  <select id="grade" aria-label="Filter by grade">
+   <option value="all">All grades</option><option value="7">Grade 7</option><option value="8">Grade 8</option>
+  </select>
+ </div>
+ <section class="group" data-grade="7">
+  <div class="group-head"><span class="grade">GRADE 7</span><h2>Seventh Grade Science</h2><span class="count" id="count-7"></span></div>
+  <div class="grid" id="grade-7"></div>
+ </section>
+ <section class="group" data-grade="8">
+  <div class="group-head"><span class="grade">GRADE 8</span><h2>Eighth Grade Science</h2><span class="count" id="count-8"></span></div>
+  <div class="grid" id="grade-8"></div>
+ </section>
+ <div class="empty" id="empty">No vocabulary sets match your search. Try another keyword or select a different grade.</div>
+ <div class="callout">
+  <strong>Adding another standard?</strong>
+  <p>Place its vocabulary webpage in this repository, then add one entry to the <code>standards</code> list in this file. Use a descriptive filename such as <code>7-PS1-1.html</code> or <code>8-LS3-1.html</code>. The card will appear automatically and be included in search.</p>
+  <p class="small">Keep each vocabulary page in the repository's root folder, beside <code>index.html</code>, or update the entry's <code>file</code> path to match its folder.</p>
+ </div>
+</main>
+<footer>Oklahoma Grade 7–8 Science Vocabulary · Built for students and educators</footer>
+<script>
+/*
+  ADD EACH NEW VOCABULARY PAGE TO THIS LIST.
+  grade: "7" or "8"
+  code: official standard code
+  title: short topic title
+  description: brief student-friendly summary
+  file: relative path to that standard's HTML page
+*/
+const standards = [
+ {grade:"8", code:"8.LS3.1", title:"Genes, Mutations & Proteins",
+  description:"Explore how changes to genes may change proteins and affect an organism's traits, structures, and functions.",
+  file:"8-LS3-1_genetics_vocabulary.html"}
+];
+
+const containers={"7":document.getElementById("grade-7"),"8":document.getElementById("grade-8")};
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const selected=document.getElementById("grade").value;
+ let shown={"7":0,"8":0};
+ for(const grade of ["7","8"]){
+  containers[grade].innerHTML="";
+  const items=standards.filter(s=>s.grade===grade && (selected==="all"||selected===grade) &&
+   [s.code,s.title,s.description].join(" ").toLowerCase().includes(q));
+  for(const s of items){
+   shown[grade]++;
+   const article=document.createElement("article");
+   article.className="card";
+   const code=document.createElement("div");code.className="code";code.textContent=s.code;
+   const title=document.createElement("h3");title.textContent=s.title;
+   const desc=document.createElement("p");desc.textContent=s.description;
+   article.append(code,title,desc);
+   if(s.file){
+    const link=document.createElement("a");link.href=s.file;link.textContent="Open vocabulary →";
+    article.append(link);
+   }else{
+    const status=document.createElement("span");status.className="status";status.textContent="Coming soon";
+    article.append(status);
+   }
+   containers[grade].append(article);
+  }
+  document.getElementById("count-"+grade).textContent=shown[grade]+" available";
+  document.querySelector('[data-grade="'+grade+'"]').style.display=(selected==="all"||selected===grade)?"":"none";
+ }
+ const total=shown["7"]+shown["8"];
+ document.getElementById("resource-count").textContent=total+" vocabulary "+(total===1?"set":"sets")+" available";
+ document.getElementById("empty").style.display=total?"none":"block";
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("grade").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
